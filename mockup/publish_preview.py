@@ -20,9 +20,9 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent       # fine_lines_aesthetic_salon/
+ROOT = Path(__file__).resolve().parent.parent       # Fine Lines Aesthetic Salon/site/
 MOCKUP = ROOT / 'mockup'
-DEFAULT_OUT = ROOT.parent / 'fine-lines-preview'    # sibling folder, outside the live site's repo
+DEFAULT_OUT = ROOT.parent / 'site-preview'    # sibling folder, outside the live site's repo
 
 MOCKUP_FILES = ['index.html', 'treatment.html', 'shop.html', 'mockup.css', 'mockup.js', 'review.js']
 SITE_FILES = ['css/styles.css', 'js/main.js', 'privacy.html', 'terms.html']
@@ -33,7 +33,7 @@ README = """# Fine Lines Aesthetic Salon: website preview
 Client review copy of the full Fine Lines website. Sections that still need Michelle's OK have a
 "Change this text" button, and her notes go to Dyllan from the "My notes" panel.
 
-Built from `fine_lines_aesthetic_salon/mockup` by `mockup/publish_preview.py`. Don't edit files here:
+Built from `site/mockup` (branch `full-site`) by `mockup/publish_preview.py`. Don't edit files here:
 change the mockup and publish again. The live site (finelinesaesthetic.co.za) is a separate repo.
 """
 
