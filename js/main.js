@@ -181,6 +181,24 @@
   });
 })();
 
+// About photo: black and white, fading to colour while it crosses the middle of the screen
+// and back to black and white when it scrolls away.
+(function () {
+  var photo = document.querySelector('.about-mark img');
+  if (!photo || !('IntersectionObserver' in window)) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  photo.classList.add('bw');
+  new IntersectionObserver(function (entries) {
+    photo.classList.toggle('in-colour', entries[entries.length - 1].isIntersecting);
+  }, { rootMargin: '-45% 0px -45% 0px' }).observe(photo); // a thin band across the middle of the viewport
+
+  // Turn the fade on only after the first grey paint, so the page never animates colour to grey on load.
+  requestAnimationFrame(function () {
+    requestAnimationFrame(function () { photo.classList.add('bw-ready'); });
+  });
+})();
+
 (function () {
   var logo = document.querySelector('.brandmark[href="#"]');
   if (!logo) return;
