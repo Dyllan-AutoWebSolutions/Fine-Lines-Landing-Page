@@ -69,6 +69,7 @@ PAGES = {
 }
 TREATMENTS = ['microneedling', 'chemical-peel', 'dermaplaning', 'pedicure']
 LEGAL = {'privacy.html': 'Privacy Policy', 'terms.html': 'Terms of Use'}
+legal_path = lambda name: '/' + name[:-5] + '/'   # privacy.html -> /privacy/ (Netlify rewrites .html links otherwise)
 
 SALON = {
     '@context': 'https://schema.org',
@@ -150,7 +151,7 @@ def page_href(href):
     if m:
         return '/shop/' + (m.group(1) or '')
     if href in LEGAL:
-        return '/' + href
+        return legal_path(href)
     if href == 'mockup.css':
         return '/css/pages.css'
     if re.match(r'^(images|css|js)/', href):
@@ -281,10 +282,11 @@ def build(out):
         html = re.sub(r'\s*<link rel="canonical"[^>]*>', '', html)
         html = re.sub(r'\s*<meta\s+name="description"\s+content="[^"]*"\s*/>', '', html, flags=re.S)
         html = re.sub(r'<title>.*?</title>', '<title></title>', html, flags=re.S)
-        html = finish(html.replace('<!doctype html>', ''), title, desc, '/' + name, OG_DEFAULT,
-                      [crumbs(('Home', '/'), (label, '/' + name))])
-        (out / name).write_text(html, encoding='utf-8')
-        print(f'  wrote /{name}')
+        html = finish(html.replace('<!doctype html>', ''), title, desc, legal_path(name), OG_DEFAULT,
+                      [crumbs(('Home', '/'), (label, legal_path(name)))])
+        (out / legal_path(name).strip('/')).mkdir(parents=True, exist_ok=True)
+        (out / legal_path(name).strip('/') / 'index.html').write_text(html, encoding='utf-8')
+        print(f'  wrote {legal_path(name)}')
 
     # assets
     shutil.copytree(ROOT / 'css', out / 'css')
@@ -295,13 +297,15 @@ def build(out):
     images(out)
 
     today = datetime.date.today().isoformat()
-    urls = [p[1] for p in PAGES.values()] + ['/' + n for n in LEGAL]
+    urls = [p[1] for p in PAGES.values()] + [legal_path(n) for n in LEGAL]
     (out / 'sitemap.xml').write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
         ''.join(f'  <url>\n    <loc>{DOMAIN}{u}</loc>\n    <lastmod>{today}</lastmod>\n  </url>\n' for u in urls) +
         '</urlset>\n', encoding='utf-8')
     (out / 'robots.txt').write_text(f'User-agent: *\nAllow: /\n\nSitemap: {DOMAIN}/sitemap.xml\n', encoding='utf-8')
     # Netlify security headers (protect visitors; no Content-Security-Policy, so the map, fonts and WhatsApp links keep working)
+    # old landing-page addresses of the legal pages
+    (out / '_redirects').write_text(''.join(f'/{n}  {legal_path(n)}  301\n' for n in LEGAL), encoding='utf-8')
     (out / '_headers').write_text('/*\n  Strict-Transport-Security: max-age=31536000\n  X-Content-Type-Options: nosniff\n'
                                   '  X-Frame-Options: SAMEORIGIN\n  Referrer-Policy: strict-origin-when-cross-origin\n', encoding='utf-8')
     check(out)
