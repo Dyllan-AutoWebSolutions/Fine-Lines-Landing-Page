@@ -320,7 +320,7 @@ function renderTreatment(el) {
 
   var pos = function (p) { return p.pos ? ' style="object-position:' + p.pos + '"' : ''; };
   var heroImg = t.hero ? '<img src="' + t.hero.src + '" width="900" height="1125" fetchpriority="high" alt="' + esc(t.hero.alt) + '"' + pos(t.hero) + ' />'
-    : photo('Hero photo from the shoot', 'Brow / tint close-up, portrait crop');
+    : photo('Hero photo from the shoot', 'Portrait crop');
   var gallery = t.gallery && t.gallery.length
     ? '<div class="gallery g' + t.gallery.length + '">' + t.gallery.map(function (g) {
         return '<img src="' + g.src + '" loading="lazy" alt="' + esc(g.alt) + '"' + pos(g) + ' />';
@@ -331,7 +331,6 @@ function renderTreatment(el) {
   el.innerHTML =
     '<div class="page-hero"><div class="wrap">' +
       '<nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><a href="index.html#services">Treatments</a><span aria-hidden="true">/</span><span>' + t.name + '</span></nav>' +
-      (t.tbc ? note('Page only goes live once Michelle confirms Facial Wax &amp; Tint as a full service. Copy below is a draft.') : '') +
       '<div class="ph-grid"><div>' +
         '<div class="eyebrow">Treatment</div><h1>' + t.name + '</h1><p class="lead">' + t.lead + '</p>' +
         '<div class="facts">' + fact('Duration', f.duration || TBC) + fact('Downtime', f.downtime || TBC) + fact(f.price ? 'Price' : 'From', f.price || f.from || 'R ' + TBC) + '</div>' +
@@ -440,7 +439,7 @@ function renderHome() {
   var svc = document.getElementById('svc-list');
   if (svc) {
     svc.innerHTML = TREATMENTS.map(function (t, i) {
-      var media = t.img ? '<img src="' + t.img + '" width="960" height="720" loading="lazy" alt="' + esc(t.name) + ' at Fine Lines Aesthetic Salon" />' : photo('Shoot photo', 'Brow / tint close-up');
+      var media = t.img ? '<img src="' + t.img + '" width="960" height="720" loading="lazy" alt="' + esc(t.name) + ' at Fine Lines Aesthetic Salon" />' : photo('Shoot photo', '');
       var c = t.card || {};
       var ben = (c.bullets || t.benefits.slice(0, 3).map(function (b) { return b[0]; })).map(function (b) { return '<li>' + b + '</li>'; }).join('');
       return '<div class="svc-card' + (i % 2 ? ' reverse' : '') + '"><div class="svc-media">' + media + '</div><div class="svc-content">' +
