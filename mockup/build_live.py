@@ -6,6 +6,7 @@ Chrome, saves the finished HTML, then:
   - removes the review layer, mockup notes, noindex and HTML comments (the parked salon gallery)
   - adds per-page title, meta description, canonical, Open Graph / Twitter tags and structured data
   - puts the full-site header and footer on the privacy and terms pages
+  - copies only the images the pages use, and serves the photos as WebP
   - writes sitemap.xml and robots.txt, and checks every local file the pages point to exists
 
 Output goes to ../site-live (next to site/, outside this repo), ready to check locally and to become the
@@ -291,7 +292,7 @@ def build(out):
     (out / 'js').mkdir()
     for js in ['main.js', 'site.js']:
         shutil.copy2(ROOT / 'js' / js, out / 'js' / js)
-    shutil.copytree(ROOT / 'images', out / 'images')
+    images(out)
 
     today = datetime.date.today().isoformat()
     urls = [p[1] for p in PAGES.values()] + ['/' + n for n in LEGAL]
@@ -304,6 +305,44 @@ def build(out):
     (out / '_headers').write_text('/*\n  Strict-Transport-Security: max-age=31536000\n  X-Content-Type-Options: nosniff\n'
                                   '  X-Frame-Options: SAMEORIGIN\n  Referrer-Policy: strict-origin-when-cross-origin\n', encoding='utf-8')
     check(out)
+
+
+def images(out):
+    """Copy only the images the pages use. Photos shown on the page (src / srcset) are served as WebP;
+    link previews, structured data and the tab icon keep the original JPG/PNG, which every app can read."""
+    pages = sorted(out.rglob('*.html'))
+    shown, kept = set(), set()
+    for f in pages:
+        text = f.read_text(encoding='utf-8')
+        shown |= set(re.findall(r'\ssrc="/(images/[^"]+)"', text))
+        shown |= {p.strip().split(' ')[0].lstrip('/') for s in re.findall(r'\ssrcset="([^"]*)"', text) for p in s.split(',')}
+        kept |= set(re.findall(r'(?:href="/|' + re.escape(DOMAIN) + r'/)(images/[^"\s]+)', text))
+    webp = {}
+    before = after = 0
+    for rel in sorted(shown | kept):
+        src = ROOT / rel
+        (out / rel).parent.mkdir(parents=True, exist_ok=True)
+        if rel in kept or not rel.lower().endswith(('.jpg', '.jpeg', '.png')):
+            shutil.copy2(src, out / rel)
+        if rel in shown and rel.lower().endswith(('.jpg', '.jpeg', '.png')):
+            new = re.sub(r'\.(jpe?g|png)$', '.webp', rel, flags=re.I)
+            from PIL import Image
+            im = Image.open(src)
+            im = im.convert('RGBA') if im.mode in ('RGBA', 'LA', 'P') else im.convert('RGB')
+            im.save(out / new, 'WEBP', quality=80, method=6)
+            if (out / new).stat().st_size < src.stat().st_size:
+                webp[rel] = new
+                before += src.stat().st_size; after += (out / new).stat().st_size
+            else:  # WebP came out bigger: keep the original
+                (out / new).unlink()
+                shutil.copy2(src, out / rel)
+    for f in pages:  # point src / srcset at the WebP files
+        text = f.read_text(encoding='utf-8')
+        text = re.sub(r'(\s(?:src|srcset)=")([^"]*)"', lambda m: m.group(1) + re.sub(
+            r'/(images/[^\s",]+)', lambda r: '/' + webp.get(r.group(1), r.group(1)), m.group(2)) + '"', text)
+        f.write_text(text, encoding='utf-8')
+    print(f'  images: {len(shown | kept)} used, {len(webp)} served as WebP '
+          f'({before // 1024} KB -> {after // 1024} KB)')
 
 
 def check(out):
