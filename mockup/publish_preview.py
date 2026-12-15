@@ -27,6 +27,8 @@ DEFAULT_OUT = ROOT.parent / 'site-preview'    # sibling folder, outside the live
 MOCKUP_FILES = ['index.html', 'treatment.html', 'shop.html', 'mockup.css', 'mockup.js', 'review.js']
 SITE_FILES = ['css/styles.css', 'js/main.js', 'privacy.html', 'terms.html']
 LEGAL_PAGES = ['privacy.html', 'terms.html']
+# Treatments parked in mockup/parked/: their photos stay on the Mac and out of every build
+PARKED_IMAGES = ['facial-wax-tint-']
 
 README = """# Fine Lines Aesthetic Salon: website preview
 
@@ -78,7 +80,8 @@ def build(out):
     for rel in SITE_FILES:
         (out / rel).parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(ROOT / rel, out / rel)
-    shutil.copytree(ROOT / 'images', out / 'images')
+    shutil.copytree(ROOT / 'images', out / 'images', ignore=lambda d, names: [
+        n for n in names if any(n.startswith(p) for p in PARKED_IMAGES)])
 
     for name in LEGAL_PAGES:    # copies of live pages: keep this duplicate out of search results
         html = read(out / name)

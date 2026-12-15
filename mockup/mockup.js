@@ -27,7 +27,7 @@ var TREATMENTS = [
       { src: '../images/services/microneedling-led.jpg', alt: 'Client relaxing under the red LED light therapy mask after microneedling', pos: '50% 50%' }
     ],
     facts: { duration: '1 Hour', downtime: '3 &ndash; 5 days', from: 'R550 &ndash; R700' },
-    lead: 'Microneedling uses small needles to create micro-channels in the skin, triggering your skin\'s natural healing response so it rebuilds smoother, firmer and more even.',
+    lead: 'Microneedling uses tiny needles to create small channels in the skin. This helps activate the skin\'s natural healing process, encouraging it to repair and renew itself.',
     what: [
       'Microneedling is a skin rejuvenation treatment that uses very fine, sterile needles to create controlled micro-injuries in the skin.',
       'This stimulates the skin\'s natural healing process and encourages the production of collagen and elastin, helping to improve skin texture, firmness and overall appearance.'
@@ -115,10 +115,10 @@ var TREATMENTS = [
     slug: 'dermaplaning',
     name: 'Dermaplaning',
     short: 'Instant smoothness and a fresh glow',
-    img: '../images/services/dermaplaning-card.jpg',
-    hero: { src: '../images/services/dermaplaning-hero-2.jpg', alt: 'Michelle dermaplaning a client\'s face in the Fine Lines treatment room' },
+    img: '../images/services/dermaplaning-card-2.jpg',
+    hero: { src: '../images/services/dermaplaning-hero-3.jpg', alt: 'Michelle dermaplaning along a client\'s chin with a sterile blade' },
     gallery: [
-      { src: '../images/services/dermaplaning-1.jpg', alt: 'Dermaplaning around the chin with a sterile blade' },
+      { src: '../images/services/dermaplaning-5.jpg', alt: 'Close-up of the dermaplaning blade lifting dead skin from a client\'s cheek' },
       { src: '../images/services/dermaplaning-2.jpg', alt: 'Michelle massaging a client\'s neck during a dermaplaning treatment', pos: '50% 45%' },
       { src: '../images/services/dermaplaning-3.jpg', alt: 'Dermaplaning blade gliding along a client\'s jawline' },
       { src: '../images/services/dermaplaning-4.jpg', alt: 'Client relaxing on the treatment bed in the Fine Lines treatment room', pos: '50% 55%' }
@@ -206,59 +206,6 @@ var TREATMENTS = [
       ['How often should I get a pedicure?', 'A pedicure every 4&ndash;6 weeks is generally recommended to maintain well-groomed nails and healthy-looking feet.'],
       ['How long does a gel pedicure last?', 'Gel polish can typically last 2&ndash;4 weeks, depending on nail growth, lifestyle and aftercare.'],
       ['Is a Deluxe Pedicure different from a regular pedicure?', 'Yes! The Deluxe Pedicure includes additional pampering with a foot scrub and relaxing foot massage, giving your feet some extra care and attention.']
-    ]
-  },
-  {
-    slug: 'facial-wax-tint',
-    name: 'Facial Wax & Tint',
-    short: 'Beautifully defined brows, enhanced lashes and smooth skin.',
-    img: '../images/services/facial-wax-tint-card.jpg',
-    /* AI-generated stand-ins (KIE Nano Banana 3, from the shoot photos) until the 2027 shoot */
-    hero: { src: '../images/services/facial-wax-tint-hero.jpg', alt: 'Michelle applying warm wax to shape a client’s eyebrow in the Fine Lines treatment room' },
-    gallery: [
-      { src: '../images/services/facial-wax-tint-1.jpg', alt: 'Michelle tinting a client’s eyelashes with under-eye pads in place' },
-      { src: '../images/services/facial-wax-tint-2.jpg', alt: 'Michelle tidying a freshly waxed eyebrow with tweezers and a spoolie', pos: '50% 50%' },
-      { src: '../images/services/facial-wax-tint-3.jpg', alt: 'Brow tint being brushed onto a client’s eyebrow' },
-      { src: '../images/services/facial-wax-tint-4.jpg', alt: 'A client smiling at her newly shaped and tinted brows in a hand mirror', pos: '45% 50%' }
-    ],
-    card: {
-      name: 'Facial Waxes &amp; Tints',
-      lead: 'Eyebrow, lip and chin wax.<br />Eyebrow and eyelash tint.',
-      bullets: ['Consistent waxing over time can make regrowth feel finer or softer.', 'Reduces the need for daily brow pencils, gels, or mascara.']
-    },
-    facts: { duration: '10 &ndash; 30 min', downtime: 'None', from: 'R70' },
-    whatTitle: 'How facial waxes and tints work',
-    lead: 'Brow shaping, facial waxing and lash or brow tinting for a polished, low-maintenance look.',
-    what: [
-      'Facial waxing removes unwanted hair from the brows, lip and chin for smooth skin that lasts for weeks.',
-      'Tinting adds definition to brows and lashes, so you can skip the mascara and brow pencil on busy mornings.'
-    ],
-    goodFor: ['Brow shaping', 'Upper lip & chin', 'Fair or sparse brows', 'Light lashes', 'Holiday prep', 'Low-maintenance routine'],
-    notFor: 'A patch test is needed before your first tint. Not suitable on skin using retinol in the treatment area.',
-    benefits: [
-      ['Defined & Shaped Brows', 'Eyebrow waxing removes unwanted hair to create a clean, neat shape that complements your natural facial features.'],
-      ['Enhanced Brow Definition', 'Brow tinting adds colour to your natural brow hairs, helping them appear fuller, more defined and evenly toned.'],
-      ['Beautifully Enhanced Lashes', 'Eyelash tinting darkens your natural lashes, making them appear more noticeable without the need for mascara.'],
-      ['Quick appointment', 'Easy to add on to another treatment.']
-    ],
-    steps: [
-      ['Consultation', 'We agree on shape and shade.'],
-      ['Patch test', 'For first-time tints, done before your appointment.'],
-      ['Wax & tint', 'Hair removed and tint applied.'],
-      ['Soothe', 'A calming finish for the skin.']
-    ],
-    aftercareIntro: 'To protect your skin and maintain your results, follow these simple aftercare guidelines:',
-    aftercare: [
-      'Avoid touching or rubbing the treated areas immediately after treatment.',
-      'Avoid direct sun exposure for 24&ndash;48 hours.',
-      'Avoid exfoliating products, retinol and active skincare ingredients for 48 hours.',
-      'Avoid oil-based products around freshly tinted brows and lashes for the first 24 hours.'
-    ],
-    concerns: ['Body'],
-    faq: [
-      ['How long does brow tint last?', 'Brow tint typically lasts around 2&ndash;4 weeks on the brow hairs, depending on your hair growth, skin type and aftercare.'],
-      ['How long does lash tint last?', 'Lash tint generally lasts 3&ndash;4 weeks, depending on your natural lash growth cycle.'],
-      ['Will waxing irritate my skin?', 'Some temporary redness or sensitivity may occur after waxing. This usually settles within a few hours. Your skin will be assessed before treatment to ensure waxing is suitable.']
     ]
   }
 ];
