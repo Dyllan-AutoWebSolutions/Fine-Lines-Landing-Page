@@ -347,6 +347,67 @@ def images(out):
         f.write_text(text, encoding='utf-8')
     print(f'  images: {len(shown | kept)} used, {len(webp)} served as WebP '
           f'({before // 1024} KB -> {after // 1024} KB)')
+    responsive(out, pages, webp)
+
+
+# How wide each kind of photo shows on screen (measured at 375-1600 px wide), for the browser to pick a size.
+SIZES = [
+    (r'images/hero-2\.', None, '100vw'),
+    (r'images/services/[\w-]+-card', 'home', '(max-width: 1000px) 92vw, 340px'),   # home treatment cards
+    (r'images/services/[\w-]+-card', None, '(max-width: 900px) 45vw, 270px'),       # "Other treatments" cards
+    (r'images/services/[\w-]+-hero', None, '(max-width: 900px) 90vw, 460px'),       # treatment page photo
+    (r'images/services/', None, '(max-width: 900px) 90vw, 540px'),                   # treatment galleries
+    (r'images/products/', None, '(max-width: 900px) 45vw, 270px'),
+    (r'images/michelle-rossouw\.', None, '(max-width: 700px) 90vw, 420px'),
+    (r'images/lamelle-logo-hd\.', None, '(max-width: 900px) 65vw, 630px'),
+]
+STEPS = [320, 480, 640, 960, 1280, 1800]
+
+
+def responsive(out, pages, webp):
+    """Smaller WebP copies (name-640.webp ...) plus srcset/sizes, so phones download a phone-sized photo."""
+    from PIL import Image
+    made = {}
+
+    def variants(rel):  # rel: the original images/... path in the repo
+        if rel in made:
+            return made[rel]
+        im = Image.open(ROOT / rel)
+        im = im.convert('RGBA') if im.mode in ('RGBA', 'LA', 'P') else im.convert('RGB')
+        base = re.sub(r'\.(jpe?g|png)$', '', rel, flags=re.I)
+        items = []
+        for w in [x for x in STEPS if x < im.width * 0.9]:
+            name = f'{base}-{w}.webp'
+            im.resize((w, round(im.height * w / im.width)), Image.LANCZOS).save(out / name, 'WEBP', quality=80, method=6)
+            items.append(f'/{name} {w}w')
+        items.append(f'/{webp.get(rel, rel)} {im.width}w')
+        made[rel] = ', '.join(items)
+        return made[rel]
+
+    for f in pages:
+        home = f == out / 'index.html'
+        text = f.read_text(encoding='utf-8')
+
+        def fix(m):
+            tag = m.group(0)
+            src = re.search(r'\ssrc="/(images/[^"]+)"', tag)
+            if not src:
+                return tag
+            served = src.group(1)
+            rel = next((k for k, v in webp.items() if v == served), served)
+            for pattern, page, sizes in SIZES:
+                if re.match(pattern, rel) and (page is None or (page == 'home') == home):
+                    break
+            else:
+                return tag
+            if not rel.lower().endswith(('.jpg', '.jpeg', '.png')):
+                return tag
+            tag = re.sub(r'\s(srcset|sizes)="[^"]*"', '', tag)
+            return tag.replace('<img ', f'<img srcset="{variants(rel)}" sizes="{sizes}" ', 1)
+
+        text = re.sub(r'<img\s[^>]*>', fix, text)
+        f.write_text(text, encoding='utf-8')
+    print(f'  responsive: {len(made)} photos get phone and tablet sizes')
 
 
 def check(out):

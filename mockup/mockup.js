@@ -247,7 +247,7 @@ function productCard(p) {
     '<h3 class="prod-name">' + esc(p.name) + '</h3><p class="prod-desc">' + esc(p.desc) + '</p>' +
     '<div class="prod-tags">' + p.concerns.slice(0, 3).map(function (c) { return '<span>' + c + '</span>'; }).join('') + '</div>' +
     '<div class="prod-actions"><a class="btn btn-primary btn-sm" href="' + productUrl(p) + '" target="_blank" rel="noopener sponsored">Shop<span class="long"> on Skin Confidence</span> &#8599;</a>' +
-    '<a class="prod-ask" href="' + wa('Hi Michelle, is the ' + p.name + ' right for my skin?') + '" target="_blank" rel="noopener">Not sure? Ask Michelle</a></div></div></article>';
+    '<a class="prod-ask" href="' + wa('Hi Michelle, is the ' + p.name + ' right for my skin?') + '" target="_blank" rel="noopener" aria-label="Not sure? Ask Michelle about ' + esc(p.name) + ' on WhatsApp">Not sure? Ask Michelle</a></div></div></article>';
 }
 
 /* ---------- shared header / footer ---------- */
@@ -283,9 +283,9 @@ function footer() {
     '<div class="foot-about"><div class="foot-brand"><img src="../images/logo.jpg" alt="" width="320" height="320" /><div class="ft">Fine Lines<small>Aesthetic Salon</small></div></div>' +
     '<p>Facial treatments built around your actual skin concern, using professional-grade Lamelle products and homecare guidance that makes the results last.</p>' +
     '<a class="btn btn-primary btn-sm" data-book href="' + BOOK_HREF + '" target="_blank" rel="noopener">Book on WhatsApp</a></div>' +
-    '<div class="foot-col"><h4>Treatments</h4><ul>' + TREATMENTS.map(function (x) { return '<li><a href="treatment.html?t=' + x.slug + '">' + x.name + '</a></li>'; }).join('') + '</ul></div>' +
-    '<div class="foot-col"><h4>Explore</h4><ul><li><a href="shop.html">Shop Homecare</a></li><li><a href="index.html#about">About Michelle</a></li><li><a href="index.html#faq">FAQ</a></li><li><a href="index.html#contact">Contact</a></li></ul></div>' +
-    '<div class="foot-col"><h4>Get in touch</h4><ul><li><a href="tel:+27712562703">071 256 2703</a></li><li><a href="mailto:rossouwmiche@gmail.com">rossouwmiche@gmail.com</a></li><li>18 Durban Street, Paglande, Worcester</li><li><a href="https://www.facebook.com/finelinesaestheticsalon" target="_blank" rel="noopener">Facebook</a></li></ul></div></div>' +
+    '<div class="foot-col"><h2>Treatments</h2><ul>' + TREATMENTS.map(function (x) { return '<li><a href="treatment.html?t=' + x.slug + '">' + x.name + '</a></li>'; }).join('') + '</ul></div>' +
+    '<div class="foot-col"><h2>Explore</h2><ul><li><a href="shop.html">Shop Homecare</a></li><li><a href="index.html#about">About Michelle</a></li><li><a href="index.html#faq">FAQ</a></li><li><a href="index.html#contact">Contact</a></li></ul></div>' +
+    '<div class="foot-col"><h2>Get in touch</h2><ul><li><a href="tel:+27712562703">071 256 2703</a></li><li><a href="mailto:rossouwmiche@gmail.com">rossouwmiche@gmail.com</a></li><li>18 Durban Street, Paglande, Worcester</li><li><a href="https://www.facebook.com/finelinesaestheticsalon" target="_blank" rel="noopener">Facebook</a></li></ul></div></div>' +
     '<div class="foot-bottom"><div>&copy; <span data-year>2026</span> Fine Lines Aesthetic Salon. All rights reserved.</div>' +
     '<nav class="foot-legal" aria-label="Legal"><a href="../privacy.html">Privacy Policy</a><a href="../terms.html">Terms of Use</a></nav>' +
     '<div class="foot-credit">Website by <a href="https://autowebsolutions.co.za" target="_blank" rel="noopener">AutoWeb Solutions</a></div></div></div></footer>';
@@ -398,9 +398,9 @@ function renderShop(el) {
     '</div></div>' +
 
     '<section style="padding:56px 0"><div class="wrap"><div class="how">' +
-      '<div class="how-item"><div class="num">1</div><div><h3>Choose your products</h3><p>Filter by your skin concern, or ask Michelle for advice on products.</p></div></div>' +
-      '<div class="how-item"><div class="num">2</div><div><h3>Order on Skin Confidence</h3><p>Each button opens the product on Lamelle\'s online store, linked to Fine Lines.</p></div></div>' +
-      '<div class="how-item"><div class="num">3</div><div><h3>Delivered to your door</h3><p>Skin Confidence handles payment and delivery. Questions? Ask Michelle.</p></div></div>' +
+      '<div class="how-item"><div class="num">1</div><div><h2>Choose your products</h2><p>Filter by your skin concern, or ask Michelle for advice on products.</p></div></div>' +
+      '<div class="how-item"><div class="num">2</div><div><h2>Order on Skin Confidence</h2><p>Each button opens the product on Lamelle\'s online store, linked to Fine Lines.</p></div></div>' +
+      '<div class="how-item"><div class="num">3</div><div><h2>Delivered to your door</h2><p>Skin Confidence handles payment and delivery. Questions? Ask Michelle.</p></div></div>' +
     '</div></div></section>' +
 
     '<section id="products"><div class="wrap"><div class="section-head"><div class="eyebrow">The range</div><h2 class="section-title">Shop by skin concern</h2>' + '</div>' +
@@ -431,7 +431,7 @@ function renderHome() {
         '<h3 class="svc-name">' + (c.name || t.name) + '</h3>' +
         '<div class="svc-desc">' + (c.lead || t.lead) + '</div><ul class="svc-benefits">' + ben + '</ul>' +
         '<div class="svc-links"><a class="svc-link" href="treatment.html?t=' + t.slug + '">Read more about ' + t.name + ' &rarr;</a>' +
-        '<a class="svc-more" href="' + wa('Hi there,\nI am interested in ' + t.name + ', can you tell me more.') + '" target="_blank" rel="noopener">or ask Michelle on WhatsApp</a></div></div></div>';
+        '<a class="svc-more" href="' + wa('Hi there,\nI am interested in ' + t.name + ', can you tell me more.') + '" target="_blank" rel="noopener" aria-label="or ask Michelle on WhatsApp about ' + esc(t.name) + '">or ask Michelle on WhatsApp</a></div></div></div>';
     }).join('');
   }
   var feat = document.getElementById('featured');
