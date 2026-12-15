@@ -12,11 +12,13 @@ function photo(label, hint) {
   return '<div class="ph"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="15" rx="2"></rect><circle cx="12" cy="12.5" r="3.5"></circle><path d="M8 5l1.5-2h5L16 5"></path></svg><b>' + label + '</b>' + (hint ? '<small>' + hint + '</small>' : '') + '</div>';
 }
 
-/* ---------- treatments ---------- */
+/* ---------- treatments ----------
+   call: how the treatment reads mid-sentence ("How a chemical peel works", "Ready to book a pedicure?") */
 var TREATMENTS = [
   {
     slug: 'microneedling',
     name: 'Microneedling',
+    call: 'microneedling',
     short: 'Boost collagen, improve texture and soften fine lines.',
     img: '../images/services/microneedling-card.jpg',
     hero: { src: '../images/services/microneedling-hero.jpg', alt: 'Michelle performing a microneedling treatment in the Fine Lines treatment room' },
@@ -67,6 +69,7 @@ var TREATMENTS = [
   {
     slug: 'chemical-peel',
     name: 'Chemical Peel',
+    call: 'a chemical peel',
     short: 'Renew skin, improve tone and reveal a brighter complexion.',
     img: '../images/services/chemical-peel-card.jpg',
     hero: { src: '../images/services/chemical-peel-hero.jpg', alt: 'Michelle applying a chemical peel with a fan brush' },
@@ -114,6 +117,7 @@ var TREATMENTS = [
   {
     slug: 'dermaplaning',
     name: 'Dermaplaning',
+    call: 'dermaplaning',
     short: 'Instant smoothness and a fresh glow',
     img: '../images/services/dermaplaning-card-2.jpg',
     hero: { src: '../images/services/dermaplaning-hero-3.jpg', alt: 'Michelle dermaplaning along a client\'s chin with a sterile blade' },
@@ -163,6 +167,7 @@ var TREATMENTS = [
   {
     slug: 'pedicure',
     name: 'Gel / Cutex Pedicure',
+    call: 'a pedicure',
     short: 'Beautifully polished nails and perfectly pampered feet.',
     img: '../images/services/pedicure-card.jpg',
     hero: { src: '../images/services/pedicure-hero.jpg', alt: 'Freshly painted coral toenails after a pedicure at Fine Lines Aesthetic Salon', pos: '50% 80%' },
@@ -340,14 +345,14 @@ function renderTreatment(el) {
       '</div><div class="ph-media">' + heroImg + '</div></div>' +
     '</div></div>' +
 
-    '<section><div class="wrap"><div class="split"><div><div class="eyebrow">What it is</div><h2 class="section-title" style="margin-bottom:24px">' + (t.whatTitle || 'How ' + t.name.toLowerCase().replace('gel / cutex ', '') + ' works') + '</h2>' +
+    '<section><div class="wrap"><div class="split"><div><div class="eyebrow">What it is</div><h2 class="section-title" style="margin-bottom:24px">' + (t.whatTitle || 'How ' + t.call + ' works') + '</h2>' +
       t.what.map(function (p) { return '<p>' + p + '</p>'; }).join('') + note('Expanded copy is a draft built from Michelle\'s card copy. She reviews for accuracy before launch.') + '</div>' +
       '<div class="good-for"><h3>Good for</h3><div class="chips">' + t.goodFor.map(function (g) { return '<span class="chip">' + g + '</span>'; }).join('') + '</div>' +
       '<p class="not-for">' + t.notFor + '</p></div></div></div></section>' +
 
     '<section style="background:var(--cream)"><div class="wrap"><div class="section-head">' + (t.benefitsTitle
         ? '<div class="eyebrow">What to expect</div><h2 class="section-title">' + t.benefitsTitle + '</h2>'
-        : '<div class="eyebrow">Benefits</div><h2 class="section-title">What you can expect from ' + t.name.replace('Gel / Cutex ', 'a ') + '</h2>') +
+        : '<div class="eyebrow">Benefits</div><h2 class="section-title">What you can expect from ' + t.call + '</h2>') +
       (t.benefitsIntro ? '<p class="section-desc">' + t.benefitsIntro + '</p>' : '') + '</div>' +
       '<div class="ben-grid' + (t.benefits.length === 4 ? ' b4' : '') + '">' + t.benefits.map(function (b) { return '<div class="ben why-item"><div><h3>' + b[0] + '</h3><p>' + b[1] + '</p></div></div>'; }).join('') + '</div></div></section>' +
 
@@ -374,7 +379,7 @@ function renderTreatment(el) {
         return '<a href="treatment.html?t=' + x.slug + '"><div class="om">' + (x.img ? '<img src="' + x.img + '" width="960" height="720" loading="lazy" alt="" />' : photo('Shoot photo', '')) + '</div><div class="ot"><b>' + x.name + '</b><span>' + x.short + '</span></div></a>';
       }).join('') + '</div></div></section>' +
 
-    cta('Ready to book ' + t.name.replace('Gel / Cutex ', 'a ') + '?', 'Send Michelle a WhatsApp to book, or ask whether this treatment is suitable for your skin.');
+    cta('Ready to book ' + t.call + '?', 'Send Michelle a WhatsApp to book, or ask whether this treatment is suitable for your skin.');
 }
 
 /* ---------- shop page ---------- */
@@ -412,26 +417,6 @@ function renderShop(el) {
       '<a class="btn btn-secondary btn-sm" href="' + wa('Hi Michelle, can you help me choose a homecare routine for my skin?') + '" target="_blank" rel="noopener">Get a routine from Michelle</a></div></div></div></section>' +
 
     cta('Not sure where to start?', 'Send Michelle a WhatsApp with your skin concern and she will suggest a simple routine, or book a treatment and get one at your appointment.');
-
-  var buttons = el.querySelectorAll('.filter');
-  var cards = el.querySelectorAll('.prod');
-  var count = el.querySelector('.count');
-  function apply(f) {
-    var n = 0;
-    cards.forEach(function (c) {
-      var show = f === 'All' || c.getAttribute('data-concerns').split('|').indexOf(f) > -1;
-      c.hidden = !show;
-      if (show) n++;
-    });
-    count.textContent = n + ' product' + (n === 1 ? '' : 's');
-  }
-  buttons.forEach(function (b) {
-    b.addEventListener('click', function () {
-      buttons.forEach(function (x) { x.classList.toggle('on', x === b); });
-      apply(b.getAttribute('data-f'));
-    });
-  });
-  apply('All');
 }
 
 /* ---------- home page fragments ---------- */
@@ -464,20 +449,4 @@ function renderHome() {
   if (PAGE === 'home') renderHome();
   document.body.insertAdjacentHTML('beforeend', footer());
   mockBar();
-})();
-
-/* Lamelle banner: logo fades in, then the products drop into place once, when the banner comes into view */
-(function () {
-  var banner = document.querySelector('.lam-banner');
-  if (!banner || !('IntersectionObserver' in window)) return;
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var r = banner.getBoundingClientRect();
-  if (r.top < window.innerHeight * 0.6 && r.bottom > 0) return; // already on screen at load: leave it settled
-  banner.classList.add('lam-anim');
-  var io = new IntersectionObserver(function (entries) {
-    if (!entries[0].isIntersecting) return;
-    banner.classList.add('is-in');
-    io.disconnect();
-  }, { threshold: 0.45 });
-  io.observe(banner);
 })();

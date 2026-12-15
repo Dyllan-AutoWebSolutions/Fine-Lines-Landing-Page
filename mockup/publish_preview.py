@@ -25,7 +25,7 @@ MOCKUP = ROOT / 'mockup'
 DEFAULT_OUT = ROOT.parent / 'site-preview'    # sibling folder, outside the live site's repo
 
 MOCKUP_FILES = ['index.html', 'treatment.html', 'shop.html', 'mockup.css', 'mockup.js', 'review.js']
-SITE_FILES = ['css/styles.css', 'js/main.js', 'privacy.html', 'terms.html']
+SITE_FILES = ['css/styles.css', 'js/main.js', 'js/site.js', 'privacy.html', 'terms.html']
 LEGAL_PAGES = ['privacy.html', 'terms.html']
 
 README = """# Fine Lines Aesthetic Salon: website preview
